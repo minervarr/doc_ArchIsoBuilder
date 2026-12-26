@@ -1,0 +1,951 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\usepackage{svg}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://archlinux.org/}{Home}
+\item
+  \href{https://archlinux.org/packages/}{Packages}
+\item
+  \href{https://bbs.archlinux.org/}{Forums}
+\item
+  \href{https://wiki.archlinux.org/}{Wiki}
+\item
+  \href{https://gitlab.archlinux.org/archlinux}{GitLab}
+\item
+  \href{https://security.archlinux.org/}{Security}
+\item
+  \href{https://aur.archlinux.org/}{AUR}
+\item
+  \href{https://archlinux.org/download/}{Download}
+\end{itemize}
+
+\hyperref[bodyContent]{Jump to content}
+
+{[} {]}
+
+Main menu
+
+Main menu
+
+move to sidebar
+hide
+
+Navigation
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Main_page}{Main page}
+\item
+  \href{/title/Table_of_contents}{Table of contents}
+\item
+  \href{/title/Getting_involved}{Getting involved}
+\item
+  \href{/title/ArchWiki\%3ANews}{Wiki news}
+\item
+  \href{/title/Special\%3ARandom}{Random page}
+\end{itemize}
+
+Interaction
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Category\%3AHelp}{Help}
+\item
+  \href{/title/ArchWiki\%3AContributing}{Contributing}
+\item
+  \href{/title/Special\%3ARecentChanges}{Recent changes}
+\item
+  \href{https://wiki.archlinux.org/index.php?title=Special:RecentChanges&namespace=all-discussions}{Recent talks}
+\item
+  \href{/title/Special\%3ANewPages}{New pages}
+\item
+  \href{/title/ArchWiki\%3AStatistics}{Statistics}
+\item
+  \href{/title/ArchWiki_talk\%3ARequests}{Requests}
+\end{itemize}
+
+\href{/title/Main_page}{\textbf{ArchWiki}}
+
+\href{/title/Special\%3ASearch}{Search}
+
+Search
+
+{[} {]}
+
+Appearance
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/index.php?title=Special:CreateAccount&returnto=Archiso}{Create account}
+\item
+  \href{/index.php?title=Special:UserLogin&returnto=Archiso}{Log in}
+\end{itemize}
+
+{[} {]}
+
+Personal tools
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/index.php?title=Special:CreateAccount&returnto=Archiso}{Create account}
+\item
+  \href{/index.php?title=Special:UserLogin&returnto=Archiso}{Log in}
+\end{itemize}
+
+\subsection{Contents}\label{contents}
+
+move to sidebar
+hide
+
+\begin{itemize}
+\item
+  Beginning
+\item
+  \hyperref[Installation]{1
+  Installation}
+\item
+  \hyperref[Prepare_a_custom_profile]{2
+  Prepare a custom profile}
+
+  Toggle Prepare a custom profile subsection
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \hyperref[Profile_structure]{2.1
+    Profile structure}
+  \item
+    \hyperref[Selecting_packages]{2.2
+    Selecting packages}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \hyperref[Custom_local_repository]{2.2.1
+      Custom local repository}
+    \item
+      \hyperref[Packages_from_multilib]{2.2.2
+      Packages from multilib}
+    \end{itemize}
+  \item
+    \hyperref[Adding_files_to_image]{2.3
+    Adding files to image}
+  \item
+    \hyperref[Adding_repositories_to_the_image]{2.4
+    Adding repositories to the image}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \hyperref[ArchZFS_example]{2.4.1
+      ArchZFS example}
+    \end{itemize}
+  \item
+    \hyperref[Kernel]{2.5
+    Kernel}
+  \item
+    \hyperref[Boot_loader]{2.6
+    Boot loader}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \hyperref[UEFI_Secure_Boot]{2.6.1
+      UEFI Secure Boot}
+    \item
+      \hyperref[Adjust_the_size_of_the_CoW_filesystem]{2.6.2
+      Adjust the size of the CoW filesystem}
+    \end{itemize}
+  \item
+    \hyperref[systemd_units]{2.7
+    systemd units}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \hyperref[Login_manager]{2.7.1
+      Login manager}
+    \item
+      \hyperref[Changing_automatic_login]{2.7.2
+      Changing automatic login}
+    \end{itemize}
+  \item
+    \hyperref[Users_and_passwords]{2.8
+    Users and passwords}
+  \item
+    \hyperref[Keymaps]{2.9
+    Keymaps}
+  \item
+    \hyperref[Locales]{2.10
+    Locales}
+  \item
+    \hyperref[Changing_the_distribution_name_used_in_the_ISO]{2.11
+    Changing the distribution name used in the ISO}
+  \end{itemize}
+\item
+  \hyperref[Build_the_ISO]{3
+  Build the ISO}
+
+  Toggle Build the ISO subsection
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \hyperref[Removal_of_work_directory]{3.1
+    Removal of work directory}
+  \end{itemize}
+\item
+  \hyperref[Using_the_ISO]{4
+  Using the ISO}
+\item
+  \hyperref[Test_the_ISO_in_QEMU]{5
+  Test the ISO in QEMU}
+\item
+  \hyperref[Tips_and_tricks]{6
+  Tips and tricks}
+
+  Toggle Tips and tricks subsection
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \hyperref[Run_setup_commands_as_part_of_the_ISO_build_process]{6.1
+    Run setup commands as part of the ISO build process}
+  \item
+    \hyperref[Prepare_an_ISO_for_an_installation_via_SSH]{6.2
+    Prepare an ISO for an installation via SSH}
+  \item
+    \hyperref[Automatically_connect_to_a_Wi-Fi_network_using_iwd]{6.3
+    Automatically connect to a Wi-Fi network using iwd}
+  \end{itemize}
+\item
+  \hyperref[Troubleshooting]{7
+  Troubleshooting}
+
+  Toggle Troubleshooting subsection
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \hyperref[Window_manager_freezes]{7.1
+    Window manager freezes}
+  \end{itemize}
+\item
+  \hyperref[See_also]{8
+  See also}
+\end{itemize}
+
+{[} {]}
+
+Toggle the table of contents
+
+\section{archiso}\label{archiso}
+
+{[} {]}
+
+7 languages
+
+\begin{itemize}
+\item
+  \href{https://wiki.archlinux.org/title/Archiso_\%28Espa\%C3\%B1ol\%29}{Español}
+\item
+  \href{https://wiki.archlinux.org/title/Archiso_\%28Fran\%C3\%A7ais\%29}{Français}
+\item
+  \href{https://wiki.archlinux.org/title/Archiso_\%28Magyar\%29}{Magyar}
+\item
+  \href{https://wiki.archlinux.jp/index.php/archiso}{日本語}
+\item
+  \href{https://wiki.archlinux.org/title/Archiso_\%28Portugu\%C3\%AAs\%29}{Português}
+\item
+  \href{https://wiki.archlinux.org/title/Archiso_\%28\%D0\%A0\%D1\%83\%D1\%81\%D1\%81\%D0\%BA\%D0\%B8\%D0\%B9\%29}{Русский}
+\item
+  \href{https://wiki.archlinuxcn.org/wiki/archiso}{中文（简体）}
+\item
+  \href{/title/Archiso}{Page}
+\item
+  \href{/title/Talk\%3AArchiso}{Discussion}
+\end{itemize}
+
+{[} {]}
+English
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Archiso}{Read}
+\item
+  \href{/index.php?title=Archiso&action=edit}{View source}
+\item
+  \href{/index.php?title=Archiso&action=history}{View history}
+\end{itemize}
+
+{[} {]}
+Tools
+
+Tools
+
+move to sidebar
+hide
+
+Actions
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Archiso}{Read}
+\item
+  \href{/index.php?title=Archiso&action=edit}{View source}
+\item
+  \href{/index.php?title=Archiso&action=history}{View history}
+\end{itemize}
+
+General
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Special\%3AWhatLinksHere/Archiso}{What links here}
+\item
+  \href{/title/Special\%3ARecentChangesLinked/Archiso}{Related changes}
+\item
+  Printable version
+\item
+  \href{/index.php?title=Archiso&oldid=886517}{Permanent link}
+\item
+  \href{/index.php?title=Archiso&action=info}{Page information}
+\end{itemize}
+
+Appearance
+
+move to sidebar
+hide
+
+From ArchWiki
+
+Related articles
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Offline_installation}{Offline installation}
+\item
+  \href{/title/Preboot_Execution_Environment}{Preboot Execution Environment}
+\item
+  \href{/title/USB_flash_installation_medium}{USB flash installation medium}
+\end{itemize}
+
+\href{https://gitlab.archlinux.org/archlinux/archiso}{Archiso} is a highly-customizable tool for building Arch Linux live CD/USB ISO images, netboot artifacts and bootstrap tarballs. The \href{https://archlinux.org/download/}{official images} are built with archiso and include \href{https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/configs/releng/packages.x86_64}{these packages}. It can be used as the basis for rescue systems, Linux installers or other systems.
+
+This article explains how to install archiso, and how to configure it to control aspects of the resulting ISO image such as included packages and files.
+
+Technical requirements and build steps can be found in the \href{https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/docs}{official project documentation}. Archiso is implemented with a number of bash scripts. The core component of archiso is the \href{https://man.archlinux.org/man/mkarchiso.1}{mkarchiso(1)} command.
+
+\textbf{Note} You need sufficient free RAM (likely 1 GiB or even more) to boot into the live environment, otherwise you may get a kernel panic.
+
+\subsection{Installation}\label{installation}
+
+\href{/title/Install}{Install} the \href{https://archlinux.org/packages/?name=archiso}{archiso} package.
+
+\subsection{Prepare a custom profile}\label{prepare-a-custom-profile}
+
+Archiso comes with two profiles, \textbf{releng} and \textbf{baseline}.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{releng} is used to create the official monthly installation ISO. It can be used as a starting point for creating a customized ISO image.
+\item
+  \textbf{baseline} is a minimal configuration, that includes only the bare minimum packages required to boot the live environment from the medium.
+\end{itemize}
+
+You can read about profiles in-depth in the archiso project\textquotesingle s \href{https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst}{README.profile.rst}.
+
+To build an unmodified version of the profiles, skip to \hyperref[Build_the_ISO]{\#Build the ISO}. Otherwise, if you wish to adapt or customize one of archiso\textquotesingle s shipped profiles, copy it from \texttt{/usr/share/archiso/configs/profile-name/} to a writable directory with a name of your choice. For example:
+
+\begin{verbatim}
+$ cp -r /usr/share/archiso/configs/releng archlive
+\end{verbatim}
+
+Proceed to the following sections to customize and build the custom profile.
+
+\subsubsection{Profile structure}\label{profile-structure}
+
+An archiso profile contains configuration that defines the resulting ISO image. The profile structure is documented in \texttt{/usr/share/doc/archiso/README.profile.rst}\href{https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst}{{[}1{]}}.
+
+\subsubsection{Selecting packages}\label{selecting-packages}
+
+Edit \texttt{packages.x86\_64} to select which packages are to be installed on the live system image, listing packages line by line.
+
+\paragraph{Custom local repository}\label{custom-local-repository}
+
+To add packages not located in standard Arch repositories (e.g. packages from the \href{/title/AUR}{AUR} or customized with the \href{/title/ABS}{ABS}), set up a \href{/title/Custom_local_repository}{custom local repository} and add your custom packages to it. Then add your repository to \texttt{pacman.conf} as follows:
+
+\begin{verbatim}
+archlive/pacman.conf
+\end{verbatim}
+
+\begin{verbatim}
+...
+[customrepo]
+SigLevel = Optional TrustAll
+Server = file:///path/to/customrepo
+...
+\end{verbatim}
+
+\textbf{Note}
+
+\begin{itemize}
+\tightlist
+\item
+  The ordering within \texttt{pacman.conf} matters. To give top priority to your custom repository, place it above the other repository entries.
+\item
+  This \texttt{pacman.conf} is only used for building the image. It will not be used in the live environment. To do this, see \hyperref[Adding_repositories_to_the_image]{\#Adding repositories to the image}.
+\item
+  Ensure that the repository is located in a directory accessible by the \emph{mkarchiso} process, such as \texttt{/tmp}, to ensure the repository is read correctly during the image building process.
+\end{itemize}
+
+\paragraph{Packages from multilib}\label{packages-from-multilib}
+
+To install packages from the \href{/title/Multilib}{multilib} repository, simply uncomment that repository in \texttt{pacman.conf}.
+
+\subsubsection{Adding files to image}\label{adding-files-to-image}
+
+The \texttt{airootfs} directory is used as the starting point for the \href{https://en.wikipedia.org/wiki/Root_directory}{root directory} (\texttt{/}) of the live system on the image. All its contents will be copied over to the working directory before packages are installed.
+
+Place any custom files and/or directories in the desired location under \texttt{airootfs/}. For example, if you have custom nftables rules on your current system you want to be used on your live image, copy them over as such:
+
+\begin{verbatim}
+$ cp /etc/nftables.conf archlive/airootfs/etc/
+\end{verbatim}
+
+Similarly, some care is required for special configuration files that reside somewhere down the hierarchy. Missing parts of the directory structure can be simply created with \href{https://man.archlinux.org/man/mkdir.1}{mkdir(1)}.
+
+\textbf{Tip} To add a file to the install user\textquotesingle s home directory, place it in \texttt{archlive/airootfs/root/}. To add a file to all other users home directories, place it in \texttt{archlive/airootfs/etc/skel/}.
+
+\textbf{Note} Custom files that conflict with those provided by packages will be overwritten unless a package specifies them as \href{/title/Pacman/Pacnew_and_Pacsave\#Package_backup_files}{backup files}.
+
+By default, \href{/title/Permissions}{permissions} will be \texttt{644} for files and \texttt{755} for directories. All of them will be owned by the root user. To set different permissions or ownership for specific files and/or folders, use the \texttt{file\_permissions} associative array in \texttt{profiledef.sh}. See \href{https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst}{README.profile.rst} for details.
+
+\subsubsection{Adding repositories to the image}\label{adding-repositories-to-the-image}
+
+To add a repository that can be used in the live environment, create a \href{/title/Pacman\#Repositories_and_mirrors}{suitably modified} \texttt{pacman.conf} and place it in \texttt{archlive/airootfs/etc/}.
+
+If the repository also uses a key, place the key in \texttt{archlive/airootfs/usr/share/pacman/keyrings/}. The key file name must end with \texttt{.gpg}. Additionally, the key must be trusted. This can be accomplished by creating a GnuPG exported trust file in the same directory. The file name must end with \texttt{-trusted}. The first field is the key fingerprint, and the second is the trust. You can reference \texttt{/usr/share/pacman/keyrings/archlinux-trusted} for an example.
+
+\paragraph{ArchZFS example}\label{archzfs-example}
+
+\pandocbounded{\includesvg[keepaspectratio]{/images/7/77/Merge-arrows-2.svg}}\textbf{This article or section is a candidate for merging with \href{/title/Install_Arch_Linux_on_ZFS\#Create_a_custom_ISO}{Install Arch Linux on ZFS\#Create a custom ISO}.}
+
+\textbf{Notes:} Keep ArchZFS ISO instructions in a single place. (Discuss in \href{https://wiki.archlinux.org/title/Talk\%3AArchiso}{Talk:Archiso})
+
+The files in this example are:
+
+\begin{verbatim}
+airootfs
+├── etc
+│   ├── pacman.conf
+│   └── pacman.d
+│       └── archzfs_mirrorlist
+└── usr
+    └── share
+        └── pacman
+            └── keyrings
+                ├── archzfs.gpg
+                └── archzfs-trusted
+\end{verbatim}
+
+\begin{verbatim}
+airootfs/etc/pacman.conf
+\end{verbatim}
+
+\begin{verbatim}
+...
+[archzfs]
+Include = /etc/pacman.d/archzfs_mirrorlist
+...
+\end{verbatim}
+
+\begin{verbatim}
+airootfs/etc/pacman.d/archzfs_mirrorlist
+\end{verbatim}
+
+\begin{verbatim}
+Server = https://github.com/archzfs/archzfs/releases/download/experimental
+\end{verbatim}
+
+\begin{verbatim}
+airootfs/usr/share/pacman/keyrings/archzfs-trusted
+\end{verbatim}
+
+\begin{verbatim}
+3A9917BF0DED5C13F69AC68FABEC0A1208037BE9:4:
+\end{verbatim}
+
+Import and trust the key (during image build or post-boot setup script):
+
+\begin{verbatim}
+$ curl -Lo archzfs.gpg 'https://github.com/archzfs/archzfs-keyring/raw/master/keyring/packager/archzfs/3A9917BF0DED5C13F69AC68FABEC0A1208037BE9/3A9917BF0DED5C13F69AC68FABEC0A1208037BE9.asc'
+# pacman-key --add archzfs.gpg
+# pacman-key --lsign-key 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
+\end{verbatim}
+
+\subsubsection{Kernel}\label{kernel}
+
+Although both archiso\textquotesingle s included profiles only have \href{https://archlinux.org/packages/?name=linux}{linux}, ISOs can be made to include other or even multiple \href{/title/Kernels}{kernels}.
+
+First, edit \texttt{packages.x86\_64} to include kernel package names that you want. When \emph{mkarchiso} runs, it will include all \texttt{work\_dir/airootfs/boot/vmlinuz-*} and \texttt{work\_dir/boot/initramfs-*.img} files in the ISO (and additionally in the FAT image used for UEFI booting).
+
+archiso\textquotesingle s included profiles provide a \href{/title/Mkinitcpio}{mkinitcpio} configuration file in \texttt{airootfs/etc/mkinitcpio.conf.d/archiso.conf} which can be adjusted if needed.
+
+Finally create \hyperref[Boot_loader]{boot loader configuration} to allow booting the kernel(s).
+
+\subsubsection{Boot loader}\label{boot-loader}
+
+Archiso supports \href{/title/Syslinux}{syslinux} for BIOS booting and \href{/title/GRUB}{GRUB} or \href{/title/Systemd-boot}{systemd-boot} for UEFI booting. Refer to the articles of the \href{/title/Boot_loader}{boot loaders} for information on their configuration syntax.
+
+\textbf{Tip}
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{releng} profile by default builds into an ISO that supports both BIOS and UEFI booting when burned to an optical disc using El Torito, or when written to a hard disk (or USB flash drive, or similar) using \href{https://wiki.syslinux.org/wiki/index.php?title=Isohybrid}{Isohybrid}.
+\item
+  Due to the modular nature of isolinux, you are able to use lots of addons since all \emph{.c32} files are copied and available to you. Take a look at the \href{https://wiki.syslinux.org/wiki/index.php/SYSLINUX}{official syslinux site} and the \href{https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/configs/releng/syslinux}{archiso git repo}. Using said addons, it is possible to make visually attractive and complex menus. See \href{https://wiki.syslinux.org/wiki/index.php?title=Comboot/menu.c32}{{[}2{]}}.
+\end{itemize}
+
+mkarchiso expects that GRUB configuration is in the \texttt{grub} directory, \href{/title/Systemd-boot}{systemd-boot} configuration is in the \texttt{efiboot/loader} directory and \href{/title/Syslinux}{syslinux} configuration in the \texttt{syslinux} directory.
+
+\paragraph{UEFI Secure Boot}\label{uefi-secure-boot}
+
+If you want to make your archiso bootable on a UEFI Secure Boot enabled environment, you must use a signed \href{/title/Boot_loader}{boot loader}. You can follow the instructions on \href{/title/Secure_Boot\#Booting_an_installation_medium}{Secure Boot\#Booting an installation medium}.
+
+\paragraph{Adjust the size of the CoW filesystem}\label{adjust-the-size-of-the-cow-filesystem}
+
+By default, archiso limits the in-memory copy-on-write (CoW) filesystem to 256 MiB. See \href{https://bbs.archlinux.org/viewtopic.php?pid=1628972\#p1628972}{BBS\#210389} and \href{https://bugs.archlinux.org/task/45618}{FS\#45618}. This limits the amount of data that can be written to the live environment after booting. For example, installing large software packages may fail because the CoW filesystem runs out of space.
+
+To change the size of the CoW filesystem, use the \texttt{cow\_spacesize=} \href{/title/Kernel_parameters}{kernel parameter} (see \href{https://gitlab.archlinux.org/archlinux/mkinitcpio/mkinitcpio-archiso/blob/master/docs/README.bootparams}{mkinitcpio-archiso boot parameters} for details). The value can be specified as an integer with an optional unit; for example, \texttt{cow\_spacesize=4G} sets the limit to 4 GiB. See \href{https://man.archlinux.org/man/tmpfs.5\#size}{tmpfs(5) §\,size} for details.
+
+If you usually boot your custom profile on systems with plenty of RAM, you can change the default size of the CoW filesystem in the profile. Add \texttt{cow\_spacesize=4G} to the kernel parameters in the systemd-boot, GRUB, and Syslinux configuration files:
+
+\begin{itemize}
+\tightlist
+\item
+  systemd-boot: \texttt{archlive/efiboot/loader/entries/01-archiso-linux.conf} and \texttt{archlive/efiboot/loader/entries/02-archiso-speech-linux.conf}
+\item
+  GRUB: \texttt{archlive/grub/grub.cfg} and \texttt{archlive/grub/loopback.cfg}
+\item
+  Syslinux: \texttt{archlive/syslinux/archiso\_sys-linux.cfg}
+\end{itemize}
+
+The CoW filesystem can also be resized after booting:
+
+\begin{verbatim}
+mount -o remount,size=4G /run/archiso/cowspace
+\end{verbatim}
+
+\subsubsection{systemd units}\label{systemd-units}
+
+To \href{/title/Enable}{enable} systemd services/sockets/timers for the live environment, you need to manually create the symbolic links just as \texttt{systemctl\ enable} does it.
+
+For example, to enable \texttt{gpm.service}, which contains \texttt{WantedBy=multi-user.target}, run:
+
+\begin{verbatim}
+$ mkdir -p archlive/airootfs/etc/systemd/system/multi-user.target.wants
+$ ln -s /usr/lib/systemd/system/gpm.service archlive/airootfs/etc/systemd/system/multi-user.target.wants/
+\end{verbatim}
+
+The required symlinks can be found out by reading the systemd unit, or if you have the service installed, by \href{/title/Enabling}{enabling} it and observing the systemctl output.
+
+\paragraph{Login manager}\label{login-manager}
+
+Starting X at boot is done by enabling your login manager\textquotesingle s \href{/title/Systemd}{systemd} service. If you do not know which \emph{.service} to enable, you can easily find out in case you are using the same program on the system you build your ISO on. Just use:
+
+\begin{verbatim}
+$ ls -l /etc/systemd/system/display-manager.service
+\end{verbatim}
+
+Now create the same symlink in \texttt{archlive/airootfs/etc/systemd/system/}. For LXDM:
+
+\begin{verbatim}
+$ ln -s /usr/lib/systemd/system/lxdm.service archlive/airootfs/etc/systemd/system/display-manager.service
+\end{verbatim}
+
+This will enable LXDM at system start on your live system.
+
+\paragraph{Changing automatic login}\label{changing-automatic-login}
+
+The configuration for getty\textquotesingle s automatic login is located under \texttt{airootfs/etc/systemd/system/getty@tty1.service.d/autologin.conf}.
+
+You can modify this file to change the auto login user:
+
+\begin{verbatim}
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/agetty --noreset --noclear --autologin username - ${TERM}
+\end{verbatim}
+
+Or remove \texttt{autologin.conf} altogether to disable auto login.
+
+If you are using the serial console, create \texttt{airootfs/etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf} with the following content instead:
+
+\begin{verbatim}
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/agetty --noreset --noclear --autologin root --keep-baud 115200,57600,38400,9600 - ${TERM}
+\end{verbatim}
+
+\subsubsection{Users and passwords}\label{users-and-passwords}
+
+To create \href{/title/User}{users} in the live environment, run \href{https://man.archlinux.org/man/useradd.8}{useradd(8)} within the live system. This can be achieved with a \href{/title/Pacman_hook}{Pacman hook} that is later automatically removed from the image by another hook.
+
+For example, to add the user \texttt{archie} with UID 1000, no password and supplementary groups \texttt{adm}, \texttt{wheel} and \texttt{uucp}, create a hook with the following contents (check \href{/title/Pacman\#Hooks}{Pacman\#Hooks} and \href{https://man.archlinux.org/man/alpm-hooks.5}{alpm-hooks(5)} for details):
+
+\begin{verbatim}
+archlive/airootfs/etc/pacman.d/hooks/20-archie-user.hook
+\end{verbatim}
+
+\begin{verbatim}
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = base
+
+[Action]
+Description = Creating user 'archie' with UID 1000...
+When = PostTransaction
+Depends = shadow
+Exec = /usr/bin/useradd -u 1000 -G adm,wheel,uucp -p '' -s /usr/bin/zsh -m archie
+\end{verbatim}
+
+If you want to define a password for the user, generate a password hash with \texttt{openssl\ passwd\ -6} and pass it with the \texttt{-p} option to \href{https://man.archlinux.org/man/useradd.8}{useradd(8)} instead.
+
+\subsubsection{Keymaps}\label{keymaps}
+
+To change the live system\textquotesingle s default keymap on the console, add a \texttt{vconsole.conf} with the desired keymap. Check \href{/title/Linux_console/Keyboard_configuration}{Linux console/Keyboard configuration} and \href{https://man.archlinux.org/man/vconsole.conf.5}{vconsole.conf(5)} for details and more options.
+
+For example, to change the console\textquotesingle s and X11\textquotesingle s default keymap to German (\texttt{de-latin1}), create \texttt{archlive/airootfs/etc/vconsole.conf} with the following contents:
+
+\begin{verbatim}
+archlive/airootfs/etc/vconsole.conf
+\end{verbatim}
+
+\begin{verbatim}
+KEYMAP=de-latin1
+XKBLAYOUT=de
+\end{verbatim}
+
+\subsubsection{Locales}\label{locales}
+
+To change the live system\textquotesingle s \href{/title/Locale}{locale}, you must first enable and generate the localization files. For this to work you must add a custom \texttt{locale.gen} with the required locales and run \texttt{locale-gen} within the live system. This then enables you to also change the system\textquotesingle s default locale.
+
+For example, to enable \texttt{de\_DE.UTF-8\ UTF-8} and \texttt{en\_US.UTF-8\ UTF-8}, create \texttt{archlive/airootfs/etc/locale.gen} with the following contents (check \href{/title/Locale\#Generating_locales}{Locale\#Generating locales} for details):
+
+\begin{verbatim}
+archlive/airootfs/etc/locale.gen
+\end{verbatim}
+
+\begin{verbatim}
+de_DE.UTF-8 UTF-8
+en_US.UTF-8 UTF-8
+\end{verbatim}
+
+Pacman will automatically run \texttt{locale-gen} during the installation of the \href{https://archlinux.org/packages/?name=glibc}{glibc} package.
+
+Optionally, you can then change the live system\textquotesingle s default locale by adding a custom \texttt{locale.conf}. For example, to change the default locale to \texttt{de\_DE.UTF-8}, create \texttt{archlive/airootfs/etc/locale.conf} with the following contents (check \href{/title/Locale\#Variables}{Locale\#Variables} and \href{https://man.archlinux.org/man/locale.conf.5}{locale.conf(5)} for details):
+
+\begin{verbatim}
+archlive/airootfs/etc/locale.conf
+\end{verbatim}
+
+\begin{verbatim}
+LANG=de_DE.UTF-8
+\end{verbatim}
+
+\subsubsection{Changing the distribution name used in the ISO}\label{changing-the-distribution-name-used-in-the-iso}
+
+Start by copying the file \texttt{/etc/os-release} into the \texttt{etc/} folder in the rootfs. Then, edit the file accordingly. You can also change the name inside of GRUB and syslinux.
+
+\subsection{Build the ISO}\label{build-the-iso}
+
+Build an ISO which you can then burn to CD or USB by running:
+
+\begin{verbatim}
+$ mkarchiso -v -r -w /tmp/archiso-tmp -o /path/to/out_dir /path/to/profile
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{-w} specifies the working directory. If the option is not specified, it will default to \texttt{work} in the current directory. If memory allows, it is preferred to place the working directory on \href{/title/Tmpfs}{tmpfs} (as shown above) to speed up the process.
+\item
+  \texttt{-r} deletes the working directory (if it was created by \emph{mkarchiso}) after successfully building the ISO.
+\item
+  \texttt{-o} specifies the directory where the built ISO image will be placed. If the option is not specified, it will default to \texttt{out} in the current directory.
+\item
+  It should be noted the profile file \texttt{profiledef.sh} cannot be specified when running mkarchiso, only the path to the directory containing it.
+\end{itemize}
+
+Replace \texttt{/path/to/profile} with the path to your custom profile, or with \texttt{/usr/share/archiso/configs/releng} if you are building an unmodified profile.
+
+\textbf{Note} When mkarchiso is run as a regular (non-root) user, pacman will not be able to download the packages to \texttt{/var/cache/pacman/pkg/} on the host and will instead use \texttt{/tmp/}. This can be solved by giving your user write permissions to the \texttt{/var/cache/pacman/pkg} directory using \href{/title/Access_Control_Lists}{Access Control Lists}:
+
+\begin{verbatim}
+# setfacl -m 'u:username:rwX' /var/cache/pacman/pkg
+\end{verbatim}
+
+When run, the script will download the packages you specified and install them to \texttt{work\_directory/x86\_64/airootfs/}, apply your customizations and finally write the built ISO into the output directory.
+
+\subsubsection{Removal of work directory}\label{removal-of-work-directory}
+
+\textbf{Warning} If \emph{mkarchiso} is interrupted, run \href{https://man.archlinux.org/man/findmnt.8}{findmnt(8)} to make sure there are no mount binds before deleting it - otherwise, \textbf{you may lose data} (e.g. an external device mounted at \texttt{/run/media/user/label} gets bound within \texttt{work/x86\_64/airootfs/run/media/user/label} during the build process).
+
+Temporary files are copied into a work directory. If \emph{mkarchiso} is run with the \texttt{-r} option, it will delete the work directory after successfully building the ISO as long as the directory did not exist beforehand. Alternatively, you can delete the work directory manually:
+
+\begin{verbatim}
+$ unshare --map-auto --map-root-user -- rm -rf /path/to/work_dir
+\end{verbatim}
+
+\subsection{Using the ISO}\label{using-the-iso}
+
+See \href{/title/Installation_guide\#Prepare_an_installation_medium}{Installation guide\#Prepare an installation medium} for various options.
+
+\subsection{Test the ISO in QEMU}\label{test-the-iso-in-qemu}
+
+\href{/title/Install}{Install} the optional dependencies \href{https://archlinux.org/packages/?name=qemu-desktop}{qemu-desktop} and \href{https://archlinux.org/packages/?name=edk2-ovmf}{edk2-ovmf}.
+
+Use the convenience script \texttt{run\_archiso} to boot a built ISO using \href{/title/QEMU}{QEMU}.
+
+\begin{verbatim}
+$ run_archiso -i /path/to/archlinux-yyyy.mm.dd-x86_64.iso
+\end{verbatim}
+
+\textbf{Tip} As well as the VNC/SDL screen, the script forwards TCP connections from host port 60022 to guest port 22, which the guest\textquotesingle s SSH daemon listens on. This can be used in complement with \hyperref[Prepare_an_ISO_for_an_installation_via_SSH]{\#Prepare an ISO for an installation via SSH}.
+
+\subsection{Tips and tricks}\label{tips-and-tricks}
+
+\subsubsection{Run setup commands as part of the ISO build process}\label{run-setup-commands-as-part-of-the-iso-build-process}
+
+When creating a custom profile, some modifications will require you to run setup commands within the live system\textquotesingle s environment before creating the ISO. For example, if you want to add custom users, the simplest way is to run \texttt{useradd} within the live system to generate the necessary localization files.
+
+To run setup commands before creating the ISO, add a \href{/title/Pacman_hook}{Pacman hook} below \texttt{archlive/airootfs/etc/pacman.d/hooks/}. Check \href{/title/Pacman\#Hooks}{Pacman\#Hooks} and \href{https://man.archlinux.org/man/alpm-hooks.5}{alpm-hooks(5)} for details on how to create custom Pacman hooks. Also check \hyperref[Users_and_passwords]{\#Users and passwords} for an example.
+
+Since these setup hooks are often required to run just once as part of the ISO build process, the \textbf{releng} profile includes a Pacman hook that removes any Pacman hook that is marked with the string \texttt{"remove\ from\ airootfs"}. So, if you don\textquotesingle t want your Pacman hook to also apply on the running live system, add the following comment to your Pacman hook:
+
+\begin{verbatim}
+# remove from airootfs!
+\end{verbatim}
+
+\subsubsection{Prepare an ISO for an installation via SSH}\label{prepare-an-iso-for-an-installation-via-ssh}
+
+\textbf{Note} Since \texttt{archlinux-2021.02.01-x86\_64.iso}, \href{https://gitlab.archlinux.org/archlinux/archiso/-/tree/bd2b861aa39167e4fc658a354071b95fbd050c0f/configs/releng/airootfs/etc/systemd/system/cloud-init.target.wants}{cloud-init support} is provided, and \texttt{sshd.service} is \href{https://gitlab.archlinux.org/archlinux/archiso/-/blob/bd2b861aa39167e4fc658a354071b95fbd050c0f/configs/releng/airootfs/etc/systemd/system/multi-user.target.wants/sshd.service}{enabled by default}.
+
+To \href{/title/Install_Arch_Linux_via_SSH}{install Arch Linux via SSH} without any interaction with the system, an SSH public key must be placed in \texttt{authorized\_keys}.
+
+Adding the SSH key can either be done manually (explained here), or \href{/title/Install_Arch_Linux_via_SSH\#Installation_on_a_headless_server}{by cloud-init}.
+
+To add the key manually, first \hyperref[Prepare_a_custom_profile]{copy archiso\textquotesingle s releng profile} to a writable directory. Then create a \texttt{.ssh} directory in the home directory of the user which will be used to log in. The following example will be using the root user.
+
+\begin{verbatim}
+$ mkdir archlive/airootfs/root/.ssh
+\end{verbatim}
+
+Add the SSH public key(s), which will be used to log in, to \texttt{authorized\_keys}:
+
+\begin{verbatim}
+$ cat ~/.ssh/key1.pub ~/.ssh/key2.pub >> archlive/airootfs/root/.ssh/authorized_keys
+\end{verbatim}
+
+Set correct \href{/title/Permissions}{permissions} and ownership for the \texttt{.ssh} directory and the \texttt{authorized\_keys} file:
+
+\begin{verbatim}
+archlive/profiledef.sh
+\end{verbatim}
+
+\begin{verbatim}
+...
+file_permissions=(
+  ...
+  ["/root"]="0:0:0750"
+  ["/root/.ssh"]="0:0:0700"
+  ["/root/.ssh/authorized_keys"]="0:0:0600"
+)
+\end{verbatim}
+
+Finally \hyperref[Build_the_ISO]{build the ISO}. Upon booting the ISO, \href{/title/OpenSSH}{OpenSSH} will start and it will be possible to log in using the corresponding SSH private key(s).
+
+\subsubsection{Automatically connect to a Wi-Fi network using iwd}\label{automatically-connect-to-a-wi-fi-network-using-iwd}
+
+Create \texttt{/var/lib/iwd/} inside the profile\textquotesingle s \texttt{airootfs} directory and set the correct permissions:
+
+\begin{verbatim}
+$ mkdir -p archlive/airootfs/var/lib/iwd
+\end{verbatim}
+
+\begin{verbatim}
+archlive/profiledef.sh
+\end{verbatim}
+
+\begin{verbatim}
+...
+file_permissions=(
+  ...
+  ["/var/lib/iwd"]="0:0:0700"
+)
+\end{verbatim}
+
+Follow the instructions in \href{/title/Iwd\#Network_configuration}{iwd\#Network configuration} and \href{https://man.archlinux.org/man/iwd.network.5}{iwd.network(5)} to create a network configuration file for your Wi-Fi network.
+
+Save the configuration file inside \texttt{archlive/airootfs/var/lib/iwd/}.
+
+\subsection{Troubleshooting}\label{troubleshooting}
+
+\subsubsection{Window manager freezes}\label{window-manager-freezes}
+
+If you want to use a \href{/title/Window_manager}{window manager} in the Live CD, you must add the necessary and correct \href{/title/Video_driver}{video drivers}, or the WM may freeze on loading.
+
+\subsection{See also}\label{see-also}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://gitlab.archlinux.org/archlinux/archiso}{Archiso project page}
+\item
+  \href{https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/docs}{Official documentation}
+\item
+  \href{https://lists.archlinux.org/mailman3/lists/arch-releng.lists.archlinux.org/}{Arch Linux Release Engineering mailing list}
+\item
+  \#archlinux-releng --- Arch Linux Release Engineering IRC channel
+\item
+  \href{https://github.com/pierres/archiso-manager}{archiso-manager --- the tool used for building the official monthly ISOs}
+\end{itemize}
+
+Retrieved from "\url{https://wiki.archlinux.org/index.php?title=Archiso&oldid=886517}"
+
+\href{/title/Special\%3ACategories}{Categories}:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{/title/Category\%3ALive_Arch_systems}{Live Arch systems}
+\item
+  \href{/title/Category\%3AInstallation_process}{Installation process}
+\item
+  \href{/title/Category\%3AArch_projects}{Arch projects}
+\end{itemize}
+
+Hidden category:
+
+\begin{itemize}
+\item
+  \href{/title/Category\%3APages_or_sections_flagged_with_Template\%3AMerge}{Pages or sections flagged with Template:Merge}
+\item
+  This page was last edited on 1 October 2026, at 06:39.
+\item
+  Content is available under \href{https://www.gnu.org/copyleft/fdl.html}{GNU Free Documentation License 1.3 or later} unless otherwise noted.
+\item
+  \href{https://terms.archlinux.org/docs/privacy-policy/}{Privacy policy}
+\item
+  \href{/title/ArchWiki\%3AAbout}{About ArchWiki}
+\item
+  \href{/title/ArchWiki\%3AGeneral_disclaimer}{Disclaimers}
+\item
+  \href{https://terms.archlinux.org/docs/code-of-conduct/}{Code of conduct}
+\item
+  \href{https://terms.archlinux.org/docs/terms-of-service/}{Terms of service}
+\item
+  \href{https://www.gnu.org/copyleft/fdl.html}{\pandocbounded{\includegraphics[keepaspectratio,alt={GNU Free Documentation License 1.3 or later}]{/resources/assets/licenses/gnu-fdl.png}}}
+\item
+  \pandocbounded{\includesvg[keepaspectratio]{/resources/assets/mediawiki_compact.svg}}
+\end{itemize}
+
+Search
+
+Search
+
+{[} {]}
+
+Toggle the table of contents
+
+archiso
+
+Add topic
+
+\end{document}

@@ -1,0 +1,378 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+\textbf{2026-12-26:} the CLI/GUI (\texttt{iso.py}, \texttt{iso-gui.py}, \texttt{cli.py}, \texttt{gui.py}, \texttt{guimodel.py}) and \texttt{pyproject.toml} moved to \texttt{test\_ArchIsoBuilder/tools} and \texttt{/packaging}; \texttt{src\_ArchIsoBuilder} keeps the core, profiles and assets. See ESTRUCTURA.tex.
+\end{quote}
+
+\begin{quote}
+\textbf{SPLIT LAYOUT (2026-12-25).} This project was split into three sibling repositories:
+\texttt{src\_ArchIsoBuilder} (Python package, entry points, profiles, live assets), \texttt{doc\_ArchIsoBuilder} (this
+one: README, LaTeX manual, archiso wiki copy, agent notes in \texttt{.opencode/}) and \texttt{test\_ArchIsoBuilder}
+(unit tests and a root CMakeLists.txt that runs them with ctest). Old path -\textgreater{} new path:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+old (single repo) & new \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{src/}, \texttt{assets/}, \texttt{profiles/}, \texttt{iso.py}, \texttt{iso-gui.py}, \texttt{pyproject.toml} & \texttt{src\_ArchIsoBuilder/} (same relative path) \\
+\texttt{README.md}, \texttt{docs/}, \texttt{.opencode/} & \texttt{doc\_ArchIsoBuilder/} (same relative path) \\
+\texttt{tests/} & \texttt{test\_ArchIsoBuilder/tests/} \\
+\end{longtable}
+}
+
+Tests now: \texttt{cmake\ -S\ test\_ArchIsoBuilder\ -B\ build\ \&\&\ ctest\ -\/-test-dir\ build} (see the header of its
+CMakeLists.txt for the external requirements). The rest keeps the old paths (historical). The ignored
+build outputs of the original (\texttt{build/}, \texttt{out/}, 97 GB of ISO work) were not part of the split.
+\end{quote}
+
+\section{archIsoCreation}\label{archisocreation}
+
+A small Python tool that renders an \href{https://wiki.archlinux.org/title/Archiso}{archiso}
+profile from the \texttt{14ARP10} desktop configuration and builds one live ISO with a
+boot menu for two machines:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Lenovo IdeaPad 14ARP10} --- AMD Ryzen 7 7735HS / Radeon 680M (\texttt{amdgpu}, RADV)
+\item
+  \textbf{Acer Nitro AN515-57} --- Intel i7-11800H + RTX 3050 (\texttt{i915}/\texttt{nouveau}, NVK)
+\end{itemize}
+
+The ISO boots into Sway as the unprivileged \texttt{live} user. It is a media
+appreciation image: Firefox, fcitx5 and mpv, no creation tools. The source
+configs stay in \texttt{14ARP10}; the tool snapshots only the files it needs.
+
+Manual (APA, LaTeX): \texttt{docs/manual/} (build with \texttt{latexmk}).
+
+\subsection{Requirements}\label{requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  Arch Linux host (the builder uses the host \texttt{pacman} and \texttt{pacstrap})
+\item
+  \texttt{bash}, \texttt{pacman}, \texttt{unshare} with unprivileged user namespaces
+\item
+  The rootless archiso toolchain is vendored under \texttt{build/toolchain/}
+  (\texttt{mkarchiso} 91, \texttt{xorriso}, \texttt{mksquashfs}, \texttt{mkfs.fat}, \texttt{mtools},
+  \texttt{arch-install-scripts}). If it is missing, install \texttt{archiso} on the host
+  (\texttt{sudo\ pacman\ -S\ archiso}) and point \texttt{-\/-toolchain\ /usr} at it.
+\item
+  \texttt{qemu-system-x86\_64} and \texttt{edk2-ovmf} for local testing (optional)
+\item
+  \texttt{gtk4} and \texttt{python-gobject} for the graphical front end (optional)
+\item
+  About 12 GiB free space for the build tree and output
+\end{itemize}
+
+No root is needed for the build. The host \texttt{pacman} cache is used read-only;
+packages are downloaded by the rootless \texttt{pacstrap} into the build tree.
+
+\subsection{Usage}\label{usage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./iso.py}\NormalTok{ doctor                 }\CommentTok{\# check source, toolchain, free space}
+\ExtensionTok{./iso.py}\NormalTok{ profiles               }\CommentTok{\# list profiles}
+\ExtensionTok{./iso.py}\NormalTok{ render }\AttributeTok{{-}{-}profile}\NormalTok{ videos}
+\ExtensionTok{./iso.py}\NormalTok{ build  }\AttributeTok{{-}{-}profile}\NormalTok{ videos}
+\ExtensionTok{./iso.py}\NormalTok{ verify }\AttributeTok{{-}{-}iso}\NormalTok{ out/minerva{-}live{-}}\PreprocessorTok{*}\NormalTok{.iso}
+\ExtensionTok{./iso.py}\NormalTok{ usb list}
+\ExtensionTok{./iso.py}\NormalTok{ usb burn }\AttributeTok{{-}{-}iso}\NormalTok{ out/minerva{-}live{-}}\PreprocessorTok{*}\NormalTok{.iso }\AttributeTok{{-}{-}device}\NormalTok{ /dev/sdX}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{build} renders and builds. \texttt{render} is useful to inspect the generated
+archiso tree without a long build. \texttt{verify} extracts \texttt{airootfs.sfs} and the
+boot files and checks the live user, locked root password, hooks, services and
+machine entries. Defaults:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+path & meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{build/\textless{}timestamp\textgreater{}-videos/} & build root (source snapshot, rendered profile, work, logs) \\
+\texttt{out/} & ISO, \texttt{.sha256}, \texttt{.json} manifest \\
+\texttt{build/toolchain/} & vendored rootless archiso tools \\
+\texttt{build/cache/pacman/pkg/} & persistent pacman package cache for rebuilds \\
+\end{longtable}
+}
+
+Useful flags: \texttt{-\/-source\ /path/to/14ARP10}, \texttt{-\/-build-dir\ DIR},
+\texttt{-\/-out\ DIR}, \texttt{-\/-toolchain\ DIR}, \texttt{-\/-force} (ignore render validation).
+
+\subsubsection{Graphical front end}\label{graphical-front-end}
+
+\texttt{./iso-gui.py} opens a GTK 4 window with pages for Doctor, Profiles, Render,
+Build, Verify and USB. It runs \texttt{iso.py} as a child process and streams the
+combined output into the log pane, so the CLI and the GUI share one code path.
+An editable install (\texttt{pip\ install\ -e\ .}) also provides \texttt{minerva-iso-gui}; the
+non-editable package would lack the repository\textquotesingle s \texttt{profiles/} and \texttt{out/}.
+
+\begin{itemize}
+\tightlist
+\item
+  Profile menus come from \texttt{profiles/*.toml}; Reload picks up new files.
+\item
+  Cancel terminates the whole process group (long \texttt{mkarchiso} runs included).
+\item
+  After a build, the ISO path is offered to Verify and USB.
+\item
+  USB writes require typing the device path, reject mounted disks and use
+  \texttt{pkexec} when the GUI is not running as root.
+\end{itemize}
+
+GTK dependencies are the Arch packages \texttt{gtk4} and \texttt{python-gobject}.
+
+\subsection{What the image contains}\label{what-the-image-contains}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sway} with the 14ARP10 \texttt{base.conf} + machine output layout, minus the
+  \texttt{swayidle} lock/suspend block (a movie must not lock the screen).
+\item
+  \textbf{Waybar}, \textbf{foot}, \textbf{wmenu}, \textbf{pcmanfm}, \textbf{grim/slurp}, \textbf{swayosd}.
+\item
+  \textbf{Firefox} on Wayland with VA-API enabled and the \texttt{userChrome.css} theme.
+\item
+  \textbf{fcitx5} with the 14ARP10 group (US -\textgreater{} ES -\textgreater{} Pinyin -\textgreater{} DE -\textgreater{} BR), shared
+  input state, \texttt{Mod4+i} / \texttt{Mod4+Shift+i} switching, English at startup.
+\item
+  \textbf{mpv} with \texttt{vo=gpu-next}, \texttt{gpu-api=vulkan}, \texttt{gpu-context=wayland},
+  \texttt{hwdec=auto-safe}; \texttt{yt-dlp} for streamed URLs.
+\item
+  \textbf{PipeWire/WirePlumber}, \texttt{pavucontrol}, \texttt{sof-firmware}, \texttt{alsa-ucm-conf}.
+\item
+  \textbf{NetworkManager + iwd}, \textbf{BlueZ + Blueman} (Bluetooth audio).
+\item
+  \textbf{udisks2/gvfs}, exFAT and NTFS for USB media.
+\item
+  \textbf{Mesa + Vulkan}: \texttt{vulkan-radeon}, \texttt{vulkan-intel}, \texttt{vulkan-nouveau},
+  \texttt{vulkan-swrast} (QEMU/fallback), \texttt{intel-media-driver}.
+\item
+  \textbf{badged} from the local \texttt{ownAurRepos} package, copied to \texttt{/usr/bin/badged}
+  (the 14ARP10 sway config starts it).
+\item
+  Linux firmware meta package plus \texttt{amd-ucode}/\texttt{intel-ucode}.
+\item
+  \texttt{minerva-diagnostics.service} runs \texttt{minerva-selftest} once at boot and logs
+  the machine, Vulkan/VA-API summary, mpv, PipeWire and NetworkManager state to
+  the journal and the console (serial in QEMU).
+\end{itemize}
+
+\subsection{Boot flow}\label{boot-flow}
+
+The systemd-boot menu is shown for 30 seconds (any key stops the countdown;
+otherwise the default, Lenovo, boots). It contains both machines:
+
+\begin{verbatim}
+Acer Nitro AN515-57 (Intel + NVIDIA)
+Lenovo IdeaPad 14ARP10 (AMD)          <- default
+\end{verbatim}
+
+The menu order is systemd-boot\textquotesingle s; Acer is above Lenovo, so press Up from the
+default to select Acer. Use the labels, not the numeric prefixes.
+
+Each entry appends \texttt{minerva.machine=\textless{}name\textgreater{}} to the kernel command line.
+\texttt{/usr/local/bin/minerva-session} reads it, symlinks
+\texttt{/etc/minerva/sway/\textless{}name\textgreater{}.conf} to \texttt{\textasciitilde{}/.config/sway/config}, sets
+\texttt{WLR\_RENDERER=vulkan} (override with \texttt{minerva.renderer=gles2} or \texttt{pixman}) and
+starts Sway. If the first renderer exits quickly with an error, the script
+retries \texttt{gles2}, then \texttt{pixman}; the session log is
+\texttt{\textasciitilde{}/.local/state/minerva/session.log}. If no parameter is present, DMI detects
+\texttt{*14ARP10*} / \texttt{*AN515-57*}; otherwise a generic layout with no machine-specific
+outputs is used.
+
+The drivers are all in the same image. The boot entry changes the output
+layout and machine parameters, not the kernel module set. The systemd-boot
+editor is enabled, so a broken renderer can be overridden by appending
+\texttt{minerva.renderer=pixman} to the entry.
+
+\subsection{Source and secrets}\label{source-and-secrets}
+
+\texttt{14ARP10} is the source of truth and is read at build time. The renderer uses
+an allowlist: \texttt{sway/generated}, \texttt{sway/base.conf}, \texttt{waybar}, \texttt{foot}, \texttt{gtk},
+\texttt{fcitx5}, \texttt{chrome/userChrome.css}, \texttt{user-dirs.dirs}. It never copies
+\texttt{streamer/}, \texttt{.git/}, the full repo, or \texttt{\textasciitilde{}/.config/mpv/mpv.conf}.
+
+\texttt{14ARP10/streamer/config.toml} contains a tracked app secret/auth token. The
+build checks that those values do not appear in the rendered tree. Rotate them;
+they are in git history.
+
+\subsection{Testing}\label{testing}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\ExtensionTok{./iso.py}\NormalTok{ doctor}
+\ExtensionTok{./iso.py}\NormalTok{ render }\AttributeTok{{-}{-}profile}\NormalTok{ videos}
+\ExtensionTok{run\_archiso} \AttributeTok{{-}u} \AttributeTok{{-}i}\NormalTok{ out/minerva{-}live{-}}\PreprocessorTok{*}\NormalTok{.iso   }\CommentTok{\# from archiso, or qemu + OVMF}
+\end{Highlighting}
+\end{Shaded}
+
+QEMU uses \texttt{vulkan-swrast}; if Sway cannot start with Vulkan there, boot with
+\texttt{minerva.renderer=gles2}. Real hardware testing is still required for the
+Lenovo panel and the Acer\textquotesingle s NVIDIA-driven DP-2 output.
+
+\subsection{Validated in QEMU}\label{validated-in-qemu}
+
+\begin{itemize}
+\tightlist
+\item
+  UEFI boot from the ISO; both menu entries reached (Lenovo default, Acer
+  selected with Up).
+\item
+  Live autologin, Sway, Waybar, fcitx5, badged, swayosd, PipeWire/WirePlumber
+  and foot running in the session.
+\item
+  In QEMU the Vulkan renderer has no matching DRM device; \texttt{minerva-session}
+  falls back to GLES2 and the session runs. Real hardware uses Vulkan.
+\item
+  \texttt{./iso.py\ verify} passes: live user, locked root, sudoers mode, both sway
+  layouts, Firefox/fcitx5 seeds, PipeWire socket, boot entries, ISO files.
+\item
+  Hardware-specific Vulkan/VA-API, the Lenovo panel and the Acer DP-2/HDMI
+  layout are not tested here.
+\end{itemize}
+
+\subsection{Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{UEFI only.} Secure Boot must be disabled; systemd-boot is unsigned.
+\item
+  \textbf{No persistence.} Changes live in the RAM overlay and disappear on reboot.
+\item
+  \textbf{No encrypted media.} The profile targets unencrypted local files; LUKS and
+  VeraCrypt are intentionally out of scope.
+\item
+  \textbf{Acer internal panel.} \texttt{acer.conf} disables \texttt{eDP-1} and uses \texttt{DP-2} +
+  \texttt{HDMI-A-1}; booting the Acer without those monitors gives no output. That is
+  the 14ARP10 layout; add a fallback machine if needed.
+\item
+  \textbf{NVIDIA.} The Acer uses nouveau/NVK, not the proprietary driver. VA-API
+  hardware decode is Intel; the NVIDIA output is display-only.
+\item
+  The live user has an empty password (needed for \texttt{agetty\ -\/-autologin}) and
+  passwordless sudo. Root is locked. Do not use the image on untrusted
+  hardware.
+\end{itemize}
+
+\end{document}
