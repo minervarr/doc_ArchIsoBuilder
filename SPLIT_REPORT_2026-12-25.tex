@@ -1,0 +1,42 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{ArchIsoBuilder: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION archIsoCreation -> src_ / doc_ / test_ ArchIsoCreation   (2026-12-25)
+Origen (solo lectura): ~/code/minervarr/archIsoCreation. La carpeta pesa 97 GB por build/ y out/ (ignorados): se reparte SOLO lo rastreado por git (57 ficheros, copiados con tar desde `git ls-files` a _scratch/orig_ArchIsoCreation). Destino: ~/pkg_t30/split/minervarr/{src,doc,test}_ArchIsoCreation, cada uno git init -b main + 1 commit "initial import" (autor nava, sin trailers, sin remoto, sin push). Sin submodulos ni copias. No se creo ninguna ISO ni se uso root.
+
+1. ARBOL Y CONTEOS
+src_ArchIsoCreation (40)  .gitignore pyproject.toml iso.py iso-gui.py src/archiso_creation/(12 .py) profiles/(videos.toml, machines/acer,lenovo.toml) assets/live/(21 ficheros del sistema live, hooks pacman)
+doc_ArchIsoCreation (15)  README.md(+cabecera SPLIT LAYOUT) .gitignore docs/(archisoArchLinux.md + manual/ LaTeX 6 capitulos) .opencode/(context, status, todo: notas de agente)
+test_ArchIsoCreation (5)  CMakeLists.txt .gitignore tests/(__init__.py, test_guimodel.py, test_render.py)
+Total 60 = 57 + 3.
+
+2. DECISIONES
+- Unica edicion a las pruebas: las 3 .py (__init__, test_render, test_guimodel) toman la raiz del programa de la variable de entorno AIC_SRC_DIR (antes parents[1]) y test_render pasa AIC_TOOLCHAIN a find_toolchain (antes solo buscaba <repo>/build/toolchain, ignorado, no versionado). Sin las variables se comportan como el original.
+- test CMakeLists raiz (proyecto NONE): un test ctest archiso_unittest = comando original `python -m unittest discover -s tests -v` (21 tests). Variables de cache: AIC_SRC_DIR (defecto ../src_ArchIsoCreation, FATAL_ERROR claro si falta), AIC_DOC_DIR (solo aviso), AIC_TOOLCHAIN (defecto vacio = /usr). Las pruebas solo RENDERIZAN a carpetas temporales; no ejecutan mkarchiso ni crean ISO.
+- Dependencias externas de los 3 tests de RenderTests (iguales al original): toolchain archiso (aqui se uso el rootless del original: .../archIsoCreation/build/toolchain, solo lectura de usr/share/archiso), carpeta fuente ~/code/vacamu/14ARP10, y el binario badged en <src_>/../ownAurRepos/badged-bin/... (profiles/videos.toml, ruta relativa a la raiz del repo). Para verificar cree un enlace temporal ~/pkg_t30/split/minervarr/ownAurRepos -> ~/code/minervarr/ownAurRepos y LO BORRE tras la prueba (en el reparto el usuario debe tener ownAurRepos como hermano de src_).
+- LICENSE: el original NO tiene. No se invento. Binarios: ninguno. .opencode/ (notas de agente) -> doc_.
+- Rutas ~: ninguna en src_ ni test_. En doc_: docs/manual/latexmkrc linea 16 y .opencode/context.md linea 12 (historicas). Nota: profiles/videos.toml usa source="~/code/vacamu/14ARP10" (con ~, no ruta absoluta).
+
+3. TABLA DE PRUEBAS
+prueba                       linea base (original, 3 corridas)             reparto (test_ArchIsoCreation, 3 corridas)
+unittest (21 tests)          OK 21/21 (con toolchain+badged+fuente)        archiso_unittest Passed, Ran 21 OK
+sin toolchain archiso        Ran 17, error en setUpClass de RenderTests    Ran 17, el mismo error en setUpClass de RenderTests
+                             ("mkarchiso not found")
+Manual LaTeX                 latexmk -lualatex rc 0, 13 pag.               doc_: rc 0, 13 pag.
+Sin diferencias de resultado. Ninguna intermitente. Nota: la linea base se corrio en la copia de _scratch (orig_ArchIsoCreation, con enlaces a build/toolchain y ../ownAurRepos); el original en ~/code no se toco.
+
+4. QUE HABRIA QUE CAMBIAR EN EL ORIGINAL Y CONSUMIDORES
+- cli.py/guimodel.py calculan REPO_ROOT como parents[2] de su archivo: dentro de src_ sigue siendo la raiz de src_ (build/, out/ se crean ahi, ignorados). La GUI/CLI instaladas seguiran funcionando.
+- README/manual describen `python -m unittest discover -s tests` y la estructura del repo unico; ya no existe tests/ en src_.
+- La ruta ../ownAurRepos del perfil se resuelve respecto a src_ (hermano de src_), no del repo original.
+
+5. NO CLASIFICADO / A CONFIRMAR
+- .opencode/ y docs/archisoArchLinux.md (copia de la wiki de Arch, .md) en doc_. Scratch: _scratch/{orig_ArchIsoCreation,ownAurRepos(enlace),b_aic*,tex_aic_*}.
+
+\end{Verbatim}
+\end{document}
