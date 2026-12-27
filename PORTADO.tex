@@ -1,0 +1,48 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{ArchIsoBuilder: port de Python a C++ (2026-12-27)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Qu\'e se hizo}
+El n\'ucleo Python \code{archiso\_creation} (9 archivos, 1463 l\'ineas) se reescribi\'o en C++20 dentro de \code{src\_ArchIsoBuilder} (biblioteca \code{archiso\_creation\_core}, sin dependencias fuera de la biblioteca est\'andar y POSIX; unas 3700 l\'ineas incluyendo cabeceras). El original se movi\'o sin cambios a \code{test\_ArchIsoBuilder/reference\_python/archiso\_creation/} (copiado y \code{git rm} en \code{src\_}; la historia queda en el git de \code{src\_ArchIsoBuilder}) y es el or\'aculo que define el comportamiento correcto. Los front ends de desarrollador (\code{iso.py}, \code{iso-gui.py}, \code{archiso\_frontends/}) siguen en Python en \code{test\_} y funcionan contra el n\'ucleo de referencia; no son parte esencial.
+
+\section{Cobertura del n\'ucleo C++ frente al Python}
+\begin{itemize}
+\item \code{model.py}, \code{profiles.py}, \code{util.py}: completos (\code{model}, \code{profiles}, \code{util}). Como la biblioteca est\'andar de C++ no trae TOML, JSON al estilo Python ni SHA-256, se escribieron \code{toml}, \code{json}, \code{sha256} y \code{pycompat} (lectura de texto con saltos de l\'inea universales, \code{splitlines}, \code{strip}, \code{repr}, \code{oct}).
+\item \code{render.py}: completo (snapshot de la fuente con \code{MANIFEST.json}, copia y limpieza de la base de archiso, \code{profiledef.sh}, lista de paquetes, \code{pacman.conf}, archivos del sistema, configuraciones de Sway, esqueleto de usuario, entradas de arranque).
+\item \code{build.py}, \code{checks.py}, \code{verify.py}, \code{usb.py}: completos, pero todo lo que toca el sistema real pasa por interfaces peque\~nas (\code{aic::Services}): un \code{CommandRunner} (ejecutar o retransmitir un programa externo), un \code{Host} (entorno, b\'usqueda en \code{PATH}, \code{euid}, espacio libre, reloj, directorio actual, prueba de dispositivo de bloques) y los tres flujos de texto. Con \code{real\_services()} se usan los reales; las pruebas pasan dobles. El n\'ucleo nunca ejecuta nada por s\'i mismo.
+\end{itemize}
+No queda nada sin portar del n\'ucleo.
+
+\section{Pruebas (ctest en test\_ArchIsoBuilder)}
+Ninguna construye una ISO, ejecuta \code{mkarchiso}, \code{pacman}, \code{sudo}, \code{dd}, \code{lsblk} real, \code{qemu}, monta nada, usa la red ni escribe fuera de una carpeta temporal.
+\begin{itemize}
+\item \code{unit\_tests}: 23 pruebas C++ (SHA-256, JSON y sus mensajes de error, TOML, ayudas de texto de Python, perfiles, render con dobles, b\'usqueda de toolchain, retransmisi\'on de l\'ineas, build con \code{mkarchiso} falso, espacio libre, doctor, validaci\'on, verify con extracci\'on falsa, USB y sus guardas, y una prueba que arranca solo \code{/bin/sh} para validar el ejecutor real).
+\item \code{conformance\_python\_vs\_cpp}: 246 escenarios sobre fixtures sin conexi\'on (\code{conformance/fixtures}: un \'arbol fuente falso, una base de archiso en miniatura, perfiles de borde, \'arboles de ISO y squashfs generados). Cada escenario corre el Python de referencia (con \code{subprocess}, \code{shutil.which}, reloj, \code{euid}, espacio libre y \code{input} sustituidos) y la herramienta C++ \code{aic\_scenario} (con su propio ejecutor falso), y exige la misma salida est\'andar, error est\'andar, la misma lista de comandos que se habr\'ian ejecutado (argumentos, \code{PATH}, \code{LD\_LIBRARY\_PATH}, \code{LC\_ALL}), los mismos datos devueltos y los mismos archivos generados (ruta, tipo, modo, destino de enlace simb\'olico y hash del contenido). Cubre: perfiles y m\'aquinas (incluidos errores), render completo en 28 variantes, validaci\'on, doctor, toolchain, build (salida con \code{\textbackslash r}), verify, USB (listado y \code{burn}), 89 casos de JSON, 10 de \code{strip\_jsonc}, 28 de TOML y utilidades. Se comprob\'o que una mutaci\'on deliberada (\code{editor yes} a \code{editor no}) rompe 14 escenarios.
+\item \code{frontend\_guimodel}: 13 pruebas del modelo del GUI (Python, sin GTK).
+\item \code{reference\_host\_tests}: las pruebas Python antiguas que renderizan con una toolchain real; solo se registran si el equipo tiene \code{/usr/share/archiso} o se pasa \code{-DAIC\_TOOLCHAIN}.
+\end{itemize}
+Tambi\'en se pas\'o todo con AddressSanitizer y UndefinedBehaviorSanitizer sin hallazgos.
+
+\section{Diferencias respecto al Python}
+\begin{enumerate}
+\item El lector TOML acepta solo el subconjunto que usan los perfiles: pares \code{clave = valor} de nivel superior, cadenas (b\'asicas, literales y multil\'inea), enteros, flotantes, booleanos y arreglos. Tablas, claves con puntos, tablas en l\'inea y fechas dan un \code{TOMLDecodeError} claro (Python los aceptaba). Los enteros son de 64 bits.
+\item Las listas de archivos con filtraci\u00f3n de secretos (\code{validate\_rendered}) y de hooks de pacman sobrantes (\code{verify}) salen ordenadas; Python las daba en el orden del directorio. Entre varias ISO con la misma fecha de modificaci\'on gana la primera por nombre (Python: la que devolviera el sistema).
+\item El texto que devuelven los procesos hijos no se valida como UTF-8 (Python lanzaba \code{UnicodeDecodeError}); los mensajes de \code{UnicodeDecodeError} y \code{TOMLDecodeError} difieren (solo se compara la clase).
+\item La copia del \'arbol base de archiso omite archivos especiales (FIFO, sockets); Python se bloquear\'ia en un FIFO.
+\item Las excepciones son \code{aic::Error}, con el nombre de la clase Python original (\code{FileNotFoundError}, \code{RuntimeError}, \dots) y el mismo mensaje.
+\end{enumerate}
+
+\section{Lo que hay que saber}
+\begin{itemize}
+\item \code{render.ASSETS} del Python depende de la ubicaci\'on del m\'odulo; como el n\'ucleo de referencia ya no est\'a junto a \code{assets/}, los front ends y las pruebas lo apuntan a \code{src\_ArchIsoBuilder/assets} tras importar (no se toca el original).
+\item El n\'ucleo C++ toma \code{assets/} de \code{<repo\_root>/assets} salvo que se indique otra carpeta.
+\item Los front ends siguen usando Python. Cuando haya una aplicaci\'on p\'ublica, ser\'a un repo de plataforma que use esta biblioteca.
+\end{itemize}
+\end{document}

@@ -1,6 +1,7 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Changelog}\label{ch:changelog}
 \begin{description}
+  \item[2026-12-27] The core was ported to C++20 (\texttt{src\_ArchIsoBuilder}); the Python original moved to \texttt{test\_ArchIsoBuilder/reference\_python} as the oracle of the conformance tests (246 scenarios). See \texttt{PORTADO.tex}.
   \item[2026-12-19] Fixed the rejection of the commented Waybar configuration (\texttt{render.py}, \texttt{checks.py}, new \texttt{util.strip\_jsonc}); two failing tests now pass and two tests were added (21 in total). Added this manual.
   \item[2026-10-31] First complete ISO and GTK front end.
 \end{description}

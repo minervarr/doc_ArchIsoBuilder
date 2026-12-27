@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Architecture}\label{ch:architecture}
-The package \texttt{archiso\_creation} (folder \texttt{src/}) has no dependencies other than the Python standard library; the window needs PyGObject.
+Since 2026-12-27 the core is the C++20 library of \texttt{src\_ArchIsoBuilder} (\texttt{include/archiso\_creation/}, \texttt{src/}; the standard library and POSIX only). The module names below are the same in C++ (\texttt{render.cc}, \texttt{checks.cc}, \texttt{build.cc}, \texttt{verify.cc}, \texttt{usb.cc}, \texttt{profiles.cc}, \texttt{util.cc}), plus \texttt{toml}, \texttt{json}, \texttt{sha256}, \texttt{pycompat} and \texttt{services}. Everything that touches the real system (running \texttt{mkarchiso}, \texttt{dd}, \texttt{lsblk}, the environment, the clock, free space) goes through the interfaces of \texttt{services.hh}, so tests can fake it. The original Python package is kept as the reference of the tests in \texttt{test\_ArchIsoBuilder/reference\_python}; the command line and the window are Python developer front ends that drive it and need PyGObject for the window. See \texttt{PORTADO.tex}.
 
 \begin{description}
   \item[\texttt{profiles.py}, \texttt{model.py}] Load a profile TOML file and its machine files into the frozen data classes \texttt{Profile} and \texttt{Machine}.

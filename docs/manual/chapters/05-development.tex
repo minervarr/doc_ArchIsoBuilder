@@ -1,10 +1,11 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Building and Testing}\label{ch:development}
-Run the unit tests from the project folder with the standard runner \parencite{pythonunittest}:
+Build and run all tests from the workspace folder with CMake and CTest:
 \begin{verbatim}
-PYTHONPATH=src python -m unittest discover -s tests -t . -v
+cmake -S test_ArchIsoBuilder -B build && cmake --build build -j4
+ctest --test-dir build --output-on-failure
 \end{verbatim}
-There are 21 tests: profile loading, the source allowlist, the snapshot (which must not contain the streamer folder), the generated profile layout and \texttt{profiledef.sh}, JSONC handling, and the command construction of the window. The tests render a profile into a temporary folder; they build no ISO, need no root, and do not touch the network.
+There are three tests. \texttt{unit\_tests} has 23 C++ tests with fakes for the command runner and the host. \texttt{conformance\_python\_vs\_cpp} runs 246 scenarios on offline fixtures through both the Python reference and the C++ core and requires identical output, commands, data and generated files. \texttt{frontend\_guimodel} has 13 tests of the window model. None of them builds an ISO, runs \texttt{mkarchiso}, needs root, or touches the network; everything is written to a temporary folder.
 
 Development rules: never build an ISO or burn a stick as part of testing; use \texttt{render} to inspect the result and \texttt{verify} on an existing image. Keep \texttt{SOURCE\_FILES} an allowlist.
 
